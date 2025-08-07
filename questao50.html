@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemas Numéricos - Lista 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 70px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao49.html">🔹 Ir para Problema 49</a> |
+    <a href="questao51.html">🔹 Ir para Problema 51</a>
+  </p>
+
+  <h3>Problema 50:</h3>
+  <p>
+    O tamanho mínimo que a visão humana é capaz de visualizar sem o uso de equipamento auxiliar é equivalente a 100 micrômetros (1 micrômetro = 10⁻³ milímetros).
+    Uma estudante pretende visualizar e analisar hemácias do sangue humano, que medem 0,007 mm de diâmetro.
+    Ela adquiriu um microscópio óptico que tem uma lente ocular que amplia em 10 vezes a imagem do objeto em observação, e um conjunto de lentes objetivas com estas capacidades de ampliação:
+  </p>
+  <ul>
+    <li>Lente I: 2×</li>
+    <li>Lente IV: 1,1×</li>
+    <li>Lente II: 10×</li>
+    <li>Lente V: 4×</li>
+    <li>Lente III: 15×</li>
+  </ul>
+  <p>
+    O funcionamento desse microscópio permite o uso da lente ocular sozinha ou a combinação dela com uma das lentes objetivas, proporcionando, nesse caso, um aumento de sua capacidade de ampliação. Deseja-se encontrar a menor ampliação necessária que permita visualizar as hemácias.
+  </p>
+  <p><strong>Qual lente objetiva deve ser selecionada pela estudante?</strong></p>
+
+  <h4>Solução 50:</h4>
+
+  <p><strong>Passo 1:</strong> A menor estrutura visível a olho nu é 0,1 mm. A hemácia mede 0,007 mm.</p>
+  <p>
+    Para ser visível, a imagem ampliada da hemácia deve ter tamanho mínimo de 0,1 mm:<br>
+    <input onchange="check(this, 'A')"> × 0,007 ≥ 0,1
+  </p>
+
+  <p><strong>Passo 2:</strong> Isolando A:</p>
+  <p>
+    A ≥ 0,1 / 0,007 = <input onchange="check(this, '14.29')">
+  </p>
+
+  <p><strong>Passo 3:</strong> Como a lente ocular amplia 10×, então:</p>
+  <p>
+    A = 10 × A_objetiva ⇒ A_objetiva ≥ <input onchange="check(this, '1.429')">
+  </p>
+
+  <p><strong>Passo 4:</strong> Entre as lentes disponíveis, a menor que satisfaz essa condição é:</p>
+  <p>
+    A_objetiva = <input onchange="check(this, '2')"> ⇒ <strong>Lente I</strong>
+  </p>
+
+  <h4>Alternativas:</h4>
+
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> I</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> II</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> III</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> IV</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> V</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const value = parseFloat(input.value.trim().replace(',', '.'));
+      const expected = correct === 'A' ? null : parseFloat(correct.replace(',', '.'));
+      input.nextElementSibling?.remove();
+      if (
+        correct === 'A' ||
+        (!isNaN(value) && expected !== null && Math.abs(value - expected) < 0.02)
+      ) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'A';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A lente objetiva de 2× é a menor que permite a visualização da hemácia.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

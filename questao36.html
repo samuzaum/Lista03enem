@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 36 - Sistemas Numéricos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao35.html">🔹 Ir para Problema 35</a> |
+    <a href="questao37.html">🔹 Ir para Problema 37</a>
+  </p>
+
+  <h3>Problema 36:</h3>
+  <p>
+    Três amigos realizaram uma viagem de carro entre duas cidades, num tempo total de 31 h. Para não fazer paradas, revezaram-se na direção de forma que cada um dirigisse um terço da quilometragem total. O primeiro, mais prudente, dirigiu a 75 km/h; o segundo, a 90 km/h; e o terceiro, mais apressado, a 100 km/h. A distância percorrida por eles, em quilômetros, foi:
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Velocidade do 1º amigo: <input onchange="check(this, '75')"> km/h</li>
+    <li>Velocidade do 2º amigo: <input onchange="check(this, '90')"> km/h</li>
+    <li>Velocidade do 3º amigo: <input onchange="check(this, '100')"> km/h</li>
+    <li>Tempo total: <input onchange="check(this, '31')"> horas</li>
+    <li>Soma das frações de tempo: <input onchange="check(this, '31/900')"></li>
+    <li>Distância total: <input onchange="check(this, '2700')"> km</li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> 900</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> 2.700</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> 2.738</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> 2.790</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> 8.215</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const value = input.value.trim().replace(',', '.');
+      const expected = correct.toString().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'B';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A distância total percorrida foi de 2.700 km.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

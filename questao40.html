@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 40 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao39.html">🔹 Ir para Problema 39</a> |
+    <a href="questao41.html">🔹 Ir para Problema 41</a>
+  </p>
+
+  <h3>Problema 40:</h3>
+  <p>
+    Para identificar visualmente sua loja de pet shop, um empresário criou uma logomarca que se assemelha à pegada de um gato; o maior círculo tem raio 6 cm. Ele pretende reproduzir o desenho em uma parede retangular, ampliando-o na escala 1 : 25. A área mínima, em metros quadrados, que a parede deve ter para comportar a logomarca é:
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Raio original: \( r = \)<input onchange="check(this, '6')"> cm</li>
+    <li>Raio ampliado: \( R = 25 \times 6 = \)<input onchange="check(this, '150')"> cm</li>
+    <li>Área do círculo ampliado: \( A = \pi \cdot (150)^2 \approx \)<input onchange="check(this, '70650')"> cm²</li>
+    <li>Área em m²: \( A = \)<input onchange="check(this, '7,065')"> m²</li>
+    <li>Como é necessário um quadrado com lado igual ao diâmetro (2 × 150 = 300 cm = 3 m), então área da parede:<br>
+        \( A = 3 \times 3 = \)<input onchange="check(this, '9')"> m²
+    </li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> \( 2{,}25 \)</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> \( 6{,}00 \)</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> \( 7{,}06 \)</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> \( 9{,}00 \)</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> \( 36{,}00 \)</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function normalize(str) {
+      return str.trim().replace(',', '.').replace(/\s/g, '');
+    }
+
+    function check(input, correct) {
+      const value = normalize(input.value);
+      const expected = normalize(correct);
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'D';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A área mínima da parede é 9 m².';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

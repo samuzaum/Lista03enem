@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 31 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 100px;
+      text-align: center;
+      margin: 0 6px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao30.html">🔹 Ir para Problema 30</a> |
+    <a href="questao32.html">🔹 Ir para Problema 32</a>
+  </p>
+
+  <h3>Problema 31:</h3>
+
+  <p>
+    Um sistema de comunicação entre navios utiliza as operações \( x \, \Delta \, y = x^2 + xy - y^2 \) e \( x * y = xy + x \). <br>
+    O valor enviado é dado pela soma das duas maiores raízes reais da equação:
+  </p>
+
+  <p style="text-align: center;">
+    \( (a \, \Delta \, b) * (b \, \Delta \, a) = 0 \)
+  </p>
+
+  <p>Sabendo que o valor de entrada é \( b = 1 \), determine o valor a ser recebido.</p>
+
+  <h4>Resolução passo a passo:</h4>
+
+  <ol>
+    <li>Aplicamos as definições:
+      <br>
+      \( a \, \Delta \, 1 = a^2 + a \cdot 1 - 1^2 = \)
+      <input onchange="check(this, 'a^2+a-1')">
+      <br>
+      \( 1 \, \Delta \, a = 1 + a - a^2 = \)
+      <input onchange="check(this, '1+a-a^2')">
+    </li><br>
+
+    <li>Multiplicamos com a operação estrela:
+      <br>
+      \( (a^2 + a - 1)(1 + a - a^2) = \) 
+      <input onchange="check(this, '-a^4+4a^2+a-2')">
+    </li><br>
+
+    <li>Resolvemos a equação:
+      <br>
+      \( -a^4 + 4a^2 + a - 2 = 0 \)
+    </li><br>
+
+    <li>As raízes reais da equação são:
+      <br>
+      \( \displaystyle a_1 = \frac{1 + \sqrt{5}}{2}, \quad a_2 = \frac{3 + \sqrt{5}}{2} \)
+    </li><br>
+
+    <li>Somamos as duas maiores raízes:
+      <br>
+      \( \displaystyle \frac{1 + \sqrt{5}}{2} + \frac{3 + \sqrt{5}}{2} = \)
+      <input onchange="check(this, '2+sqrt{5}')">
+    </li>
+  </ol>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> \( \sqrt{5} \)</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> \( \sqrt{3} \)</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> \( \sqrt{1} \)</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> \( \frac{1 + \sqrt{5}}{2} \)</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> \( 2 + \sqrt{5} \)</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const val = input.value.trim().replace(/\s/g, '').toLowerCase();
+      const expected = correct.trim().replace(/\s/g, '').toLowerCase();
+      input.nextElementSibling?.remove();
+      if (val === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'E';
+      const msg = document.getElementById('message');
+      if (letter === correct) {
+        msg.textContent = '✅ Resposta correta!';
+        msg.style.color = 'green';
+      } else {
+        msg.textContent = `❌ Alternativa ${letter} não é a correta.`;
+        msg.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

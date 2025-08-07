@@ -1,0 +1,126 @@
+<!-- Código HTML da questao43.html -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 43 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao42.html">🔹 Ir para Problema 42</a> |
+    <a href="questao44.html">🔹 Ir para Problema 44</a>
+  </p>
+
+  <h3>Problema 43:</h3>
+  <p>
+    Uma partida de futebol tem dois tempos de 45 minutos cada. A duração do intervalo entre cada tempo é de 15 minutos.
+    Eventualmente, por ocasião de paralisações ocorridas durante um dos tempos (como comemorações de gols, atendimento a jogadores que necessitem de maca), ocorre acréscimo ao tempo de jogo.<br><br>
+    No Brasil, o segundo tempo é iniciado zerando-se o cronômetro, mas em campeonatos europeus, começa com o cronômetro posicionado em 45 minutos.
+    Em uma partida de um campeonato europeu, uma equipe marcou um gol aos 17 minutos e 45 segundos. A outra equipe empatou o jogo aos 54 minutos e 32 segundos.
+    O tempo do intervalo foi respeitado e houve um acréscimo de 2 minutos ao primeiro tempo de jogo.<br><br>
+    O tempo transcorrido entre os dois gols foi de:
+  </p>
+
+  <h4>Resolução interativa:</h4>
+  <ul>
+    <li>Fim do 1º tempo com acréscimo: <input onchange="check(this, '47')"> minutos</li>
+    <li>Gol 1: marcado aos <input onchange="check(this, '17')"> minutos e <input onchange="check(this, '45')"> segundos</li>
+    <li>Gol 2: marcado aos <input onchange="check(this, '54')"> minutos e <input onchange="check(this, '32')"> segundos</li>
+    <li>Intervalo entre os tempos: <input onchange="check(this, '15')"> minutos</li>
+    <li>Tempo entre gol 1 e fim do 1º tempo: <input onchange="check(this, '29')"> minutos e <input onchange="check(this, '15')"> segundos</li>
+    <li>Tempo no 2º tempo até o gol 2: <input onchange="check(this, '9')"> minutos e <input onchange="check(this, '32')"> segundos</li>
+    <li>Soma total: <input onchange="check(this, '53')"> minutos e <input onchange="check(this, '47')"> segundos</li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> 54 minutos e 47 segundos</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> 53 minutos e 47 segundos</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> 51 minutos e 47 segundos</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> 38 minutos e 47 segundos</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> 36 minutos e 47 segundos</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function normalize(str) {
+      return str.trim().replace(',', '.').replace(/[^0-9.]/g, '');
+    }
+
+    function check(input, correct) {
+      const value = normalize(input.value);
+      const expected = normalize(correct);
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'B';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! O tempo total entre os gols foi de 53 minutos e 47 segundos.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

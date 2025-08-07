@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemas Numéricos - Lista 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 60px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao29.html">🔹 Ir para Problema 29</a> |
+    <a href="questao31.html">🔹 Ir para Problema 31</a>
+  </p>
+
+  <h3>Problema 30:</h3>
+  <p>
+    Uma pessoa tem massa corporal de 167 kg. Sob orientação de um nutricionista, submeteu-se a um regime alimentar em que se projeta que a perda de quilos mensais seja inferior a 5 kg. <br>
+    Após iniciar o regime, observou-se, nos três primeiros meses, uma perda de 4 kg por mês, e, nos quatro meses seguintes, uma perda mensal de 3 kg. <br>
+    Daí em diante, segundo as recomendações do nutricionista, deveria haver uma perda mensal fixa em cada um dos meses subsequentes, objetivando alcançar a massa corporal de 71 kg ao final do regime.
+  </p>
+  <p>
+    Segundo as projeções e recomendações do nutricionista, para alcançar seu objetivo, a duração mínima, em mês, que essa pessoa deverá manter o seu regime será de:
+  </p>
+
+  <h4>Solução:</h4>
+
+  <p>
+    Massa inicial: 167 kg<br>
+    Massa final desejada: 71 kg<br>
+    Total a perder: <input onchange="check(this, '96')"> kg
+  </p>
+
+  <p>Perdas iniciais:</p>
+  <ul>
+    <li>3 primeiros meses: perda de 4 kg por mês: 
+      3 × 4 = <input onchange="check(this, '12')"> kg
+    </li>
+    <li>4 meses seguintes: perda de 3 kg por mês:
+      4 × 3 = <input onchange="check(this, '12')"> kg
+    </li>
+  </ul>
+
+  <p>
+    Total perdido nos 7 primeiros meses: 12 + 12 = <input onchange="check(this, '24')"> kg<br>
+    Resta perder: 96 − 24 = <input onchange="check(this, '72')"> kg
+  </p>
+
+  <p>
+    A partir de agora, a perda será mensal e fixa, com valor ≤ 5 kg.<br>
+    Para que a perda total não ultrapasse 5 kg por mês, queremos que:
+  </p>
+
+  <p>
+    <span class="fraction">
+      <span>72</span>
+    </span>
+    ÷
+    <input onchange="check(this, 'x')"> &lt; 5
+  </p>
+
+  <p>
+    Ou seja, <strong>x ≥ <input onchange="check(this, '15')"></strong> meses
+  </p>
+
+  <p>
+    Total de meses de regime: 3 + 4 + 15 = <strong><input onchange="check(this, '22')"></strong>
+  </p>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> 15</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> 20</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> 21</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> 22</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> 25</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const val = input.value.trim().replace(',', '.');
+      const expected = correct.toString().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (val === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'D';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! São necessários 22 meses no total.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

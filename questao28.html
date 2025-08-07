@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemas Numéricos - Lista 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 60px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao27.html">🔹 Ir para Problema 27</a> |
+    <a href="questao29.html">🔹 Ir para Problema 29</a>
+  </p>
+
+  <h3>Problema 28:</h3>
+  <p>
+    Um motorista de um carro flex (bicombustível) calcula que, abastecido com 45 litros de gasolina ou com 60 litros de etanol, o carro percorre a mesma distância.<br><br>
+    Chamando de <i>x</i> o valor do litro de gasolina e de <i>y</i> o valor do litro de etanol, a situação em que abastecer com gasolina é economicamente mais vantajosa do que abastecer com etanol é expressa por:
+  </p>
+
+  <h4>Solução 27:</h4>
+
+  <p>Sabemos que o carro percorre a mesma distância com:</p>
+  <ul>
+    <li>45 litros de gasolina → custo: 45x</li>
+    <li>60 litros de etanol → custo: 60y</li>
+  </ul>
+
+  <p>Queremos saber quando é mais vantajoso abastecer com gasolina, ou seja, quando:</p>
+  <p>
+    <input onchange="check(this, '45')">x &lt; <input onchange="check(this, '60')">y
+  </p>
+
+  <p>Dividindo ambos os lados por 15:</p>
+  <p>
+    <input onchange="check(this, '3')">x &lt; <input onchange="check(this, '4')">y
+  </p>
+
+  <p>Dividindo por y (com y &gt; 0):</p>
+  <p>
+    <strong>x / y &lt; <input onchange="check(this, '4/3')"></strong>
+  </p>
+
+  <h4>Alternativas:</h4>
+
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> x/y = 4/3</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> x/y = 3/4</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> x/y &gt; 4/3</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> x/y &gt; 3/4</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> x/y &lt; 4/3</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const value = input.value.trim().replace(',', '.');
+      const expected = correct.toString().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'E';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A razão x/y deve ser menor que 4/3.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

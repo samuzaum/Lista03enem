@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 39 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 100px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao38.html">🔹 Ir para Problema 38</a> |
+    <a href="questao40.html">🔹 Ir para Problema 40</a>
+  </p>
+
+  <h3>Problema 39:</h3>
+  <p>
+    Um imposto é dito cumulativo quando incide em várias etapas da circulação de mercadorias sem abatimento do que já foi pago em etapas anteriores.
+    PIS e Cofins são cumulativos, totalizando 3,65%.
+    Considere um produto com preço inicial \( C \). Ele é vendido da fábrica à loja com o acréscimo desses impostos e, depois, da loja ao consumidor aplicando-se novamente os mesmos impostos sobre o valor pago.
+    <br><br>
+    Qual expressão corresponde ao valor total pago em impostos pelo consumidor?
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Imposto na 1ª etapa: <input onchange="check(this, '0.0365*C')"> reais</li>
+    <li>Valor com imposto: <input onchange="check(this, 'C*(1+0.0365)')"></li>
+    <li>Imposto na 2ª etapa: <input onchange="check(this, '0.0365*C*(1+0.0365)')"> ou <input onchange="check(this, 'C*0.0365^2 + C*0.0365')"> reais</li>
+    <li>Total dos impostos: <input onchange="check(this, '2*C*0.0365 + C*0.0365^2')"> reais</li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> \( C \times 0{,}0365 \)</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> \( 2C \times 0{,}0365 \)</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> \( C \times 1{,}0365^2 \)</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> \( C \times (1 + 2 \times 0{,}0365) \)</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> \( 2C \times 0{,}0365 + C \times 0{,}0365^2 \)</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      let value = input.value.trim().replace(',', '.').replace(' ', '');
+      let expected = correct.replace(',', '.').replace(' ', '');
+      value = value.replace(/C²/g, 'C^2');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'E';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A expressão certa é 2C × 0,0365 + C × 0,0365².';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

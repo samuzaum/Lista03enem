@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemas Numéricos - Lista 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 60px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao43.html">🔹 Ir para Problema 43</a> |
+    <a href="questao45.html">🔹 Ir para Problema 45</a>
+  </p>
+
+  <h3>Problema 44:</h3>
+  <p>
+    Um laboratório realizou um teste para calcular a velocidade de reprodução de um tipo de bactéria. Para tanto, realizou um experimento para observar a reprodução de uma quantidade x dessas bactérias por um período de duas horas. Após esse período, constatava no habitáculo do experimento uma população de 189.440 da citada bactéria. Constatou-se, assim, que a população de bactérias dobrava a cada 0,25 hora.
+  </p>
+  <p>
+    A quantidade inicial de bactérias era de:
+  </p>
+
+  <h4>Solução 44:</h4>
+
+  <p><strong>Passo 1:</strong> Descobrir quantas vezes a população dobrou</p>
+  <p>
+    <input onchange="check(this, '2')"> / 
+    <input onchange="check(this, '0.25')"> = 
+    <input onchange="check(this, '8')"> vezes
+  </p>
+
+  <p><strong>Passo 2:</strong> Representar a situação com potência de 2</p>
+  <p>
+    <input onchange="check(this, '2')"><sup><input onchange="check(this, '8')"></sup> = 
+    <input onchange="check(this, '256')">
+  </p>
+
+  <p><strong>Passo 3:</strong> Montar a equação</p>
+  <p>
+    x · <input onchange="check(this, '256')"> = 
+    <input onchange="check(this, '189440')">
+  </p>
+
+  <p><strong>Passo 4:</strong> Isolar x</p>
+  <p>
+    x = <input onchange="check(this, '189440')"> / 
+    <input onchange="check(this, '256')"> = 
+    <strong><input onchange="check(this, '740')"></strong>
+  </p>
+
+  <h4>Alternativas:</h4>
+
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> 370</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> 740</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> 1.480</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> 11.840</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> 23.680</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const value = input.value.trim().replace(',', '.');
+      const expected = correct.toString().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'B';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A quantidade inicial era 740 bactérias.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

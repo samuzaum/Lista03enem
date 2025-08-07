@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 37 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao36.html">🔹 Ir para Problema 36</a> |
+    <a href="questao38.html">🔹 Ir para Problema 38</a>
+  </p>
+
+  <h3>Problema 37:</h3>
+  <p>
+    O chocolate é um dos alimentos mais apreciados do mundo. Uma loja especializada oferece uma promoção: os bombons custam R$ 2,00 cada, e cada cliente recebe <em>x%</em> de desconto na compra de <em>x</em> bombons. A promoção vale para até 40 bombons (<em>x</em> ≤ 40).<br>
+    Qual expressão fornece o valor <em>V</em>, em reais, na compra de <em>x</em> bombons?
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Valor sem desconto: <input onchange="check(this, '2x')"> reais</li>
+    <li>Desconto percentual: <input onchange="check(this, 'x/100')"></li>
+    <li>Desconto em reais: <input onchange="check(this, '2x*x/100')"> ou <input onchange="check(this, '2x^2/100')"> reais</li>
+    <li>Valor final: <input onchange="check(this, '2x - 2x^2/100')"> ou <input onchange="check(this, '2x - x^2/50')"> reais</li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> \( V = \dfrac{x^2}{50} \)</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> \( V = 2 - \dfrac{x}{50} \)</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> \( V = 2x - \dfrac{x^2}{50} \)</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> \( V = x - \dfrac{x^2}{100} \)</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> \( V = 2x - \dfrac{x}{100} \)</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      let value = input.value.trim().replace(',', '.').replace(' ', '');
+      let expected = correct.replace(',', '.').replace(' ', '');
+      value = value.replace(/x²/g, 'x^2');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'C';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A expressão correta é V = 2x - x²/50.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

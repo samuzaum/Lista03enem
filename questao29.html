@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Sistemas Numéricos - Lista 04</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 80px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    .fraction {
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+    }
+    .fraction .bar {
+      border-top: 1.5px solid black;
+      margin: 1px 0;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao28.html">🔹 Ir para Problema 28</a> |
+    <a href="questao30.html">🔹 Ir para Problema 30</a>
+  </p>
+
+  <h3>Problema 29:</h3>
+  <p>
+    A figura apresenta dois mapas, em que o estado do Rio de Janeiro é visto em diferentes escalas.<br><br>
+    Há interesse em estimar o número de vezes que foi ampliada a área correspondente a esse estado no mapa do Brasil. Esse número é:
+  </p>
+
+  <h4>Solução 28:</h4>
+
+  <p>
+    O mapa do Brasil está na escala 1 : <input onchange="check(this, '25000000')">,<br>
+    e o do estado do Rio de Janeiro está na escala 1 : <input onchange="check(this, '4000000')">.
+  </p>
+
+  <p>A razão entre as escalas (em comprimento) é:</p>
+
+  <p>
+    <span class="fraction">
+      <span><input onchange="check(this, '25000000')"></span>
+      <span class="bar"></span>
+      <span><input onchange="check(this, '4000000')"></span>
+    </span>
+    = 
+    <span class="fraction">
+      <span><input onchange="check(this, '25')"></span>
+      <span class="bar"></span>
+      <span><input onchange="check(this, '4')"></span>
+    </span>
+    = <input onchange="check(this, '6.25')">
+  </p>
+
+  <p>Como se trata de uma ampliação de área, devemos elevar ao quadrado essa razão:</p>
+
+  <p>
+    (6,25)² = <input onchange="check(this, '39.0625')">
+  </p>
+
+  <p>
+    Logo, a área foi ampliada aproximadamente <strong><input onchange="check(this, '39')"></strong> vezes.
+  </p>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> menor que 10</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> maior que 10 e menor que 20</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> maior que 20 e menor que 30</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> maior que 30 e menor que 40</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> maior que 40</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      const value = input.value.trim().replace(',', '.');
+      const expected = correct.toString().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'D';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! A área foi ampliada aproximadamente 39 vezes.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

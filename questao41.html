@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 41 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao40.html">🔹 Ir para Problema 40</a> |
+    <a href="questao42.html">🔹 Ir para Problema 42</a>
+  </p>
+
+  <h3>Problema 41:</h3>
+  <p>
+    Segundo o biólogo Branley A. Branson, a velocidade “recorde” registrada para uma lesma é 16,5 cm/min.
+    Para comparação com dados em metro por segundo, é necessário o fator de conversão dessa velocidade.
+    O fator de conversão da velocidade recorde da lesma para metros por segundo é:
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Velocidade da lesma: \( v = \)<input onchange="check(this, '16,5')"> cm/min</li>
+    <li>Conversão de cm para m: \( 1\,\text{cm} = 10^{-2}\,\text{m} \), então \( 16{,}5\,\text{cm} = 16{,}5 \cdot \)<input onchange="check(this, '10^{-2}')"> m</li>
+    <li>Conversão de minutos para segundos: \( 1\,\text{min} = 60\,\text{s} \), logo fator: <input onchange="check(this, '60^{-1}')"> </li>
+    <li>Fator total de conversão: <input onchange="check(this, '10^{-2}')"> × <input onchange="check(this, '60^{-1}')"></li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> \( 10^{-2} \times 60^{-2} \)</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> \( 10^{-2} \times 60^{-1} \)</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> \( 10^{-2} \times 60 \)</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> \( 10^{-3} \times 60^{-1} \)</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> \( 10^{-3} \times 60 \)</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function normalize(str) {
+      return str.trim().replace(',', '.').replace(/\s/g, '');
+    }
+
+    function check(input, correct) {
+      const value = normalize(input.value);
+      const expected = normalize(correct);
+      input.nextElementSibling?.remove();
+      if (value === expected) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'B';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = '✅ Correto! O fator de conversão é 10⁻² × 60⁻¹.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `❌ Errado. A alternativa ${letter} não é a correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>

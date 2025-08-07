@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Problema 38 - Sistemas Numéricos</title>
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script id="MathJax-script" async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+  </script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      line-height: 1.6;
+    }
+    input {
+      width: 90px;
+      text-align: center;
+      margin: 0 4px;
+    }
+    .option {
+      display: inline-block;
+      margin: 10px;
+      cursor: pointer;
+    }
+    .circle {
+      width: 30px;
+      height: 30px;
+      background-color: #6c9ba4;
+      color: white;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .feedback {
+      font-weight: bold;
+      margin-left: 6px;
+    }
+    a {
+      text-decoration: none;
+      background-color: #6c9ba4;
+      color: white;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin: 4px;
+      display: inline-block;
+    }
+    a:hover {
+      background-color: #55808d;
+    }
+  </style>
+</head>
+<body>
+
+  <p>
+    <a href="questao37.html">🔹 Voltar para Problema 37</a> |
+    <a href="questao39.html">🔹 Ir para Problema 39</a>
+  </p>
+
+  <h3>Problema 38:</h3>
+  <p>
+    Um cinema tem capacidade para 180 pessoas e cobra R$ 30,00 pelo ingresso inteiro e R$ 15,00 pela meia-entrada. A ocupação média é de 100 pessoas, sendo 60 meias e 40 inteiras.
+    <br>
+    Pesquisas mostraram que, para cada desconto de R$ 2,00 no preço inteiro e R$ 1,00 na meia-entrada, o número de pagantes de inteira cresce 20%.
+    O administrador assume que, se os descontos forem duplicados, os percentuais de aumento também duplicarão.
+    <br>
+    Assim, decidiu aplicar descontos de R$ 8,00 (inteira) e R$ 4,00 (meia), visando aumentar a arrecadação.
+    <br>
+    Ele classificará o sucesso da promoção conforme o acréscimo obtido:
+  </p>
+  <ul>
+    <li>fraco: até R$ 500,00</li>
+    <li>regular: acima de R$ 500,00 até R$ 800,00</li>
+    <li>bom: acima de R$ 800,00 até R$ 1 200,00</li>
+    <li>muito bom: acima de R$ 1 200,00 até R$ 2 000,00</li>
+    <li>ótimo: acima de R$ 2 000,00</li>
+  </ul>
+  <p>
+    Caso a hipótese seja confirmada, o sucesso da promoção será classificado como:
+  </p>
+
+  <h4>Resolução passo a passo:</h4>
+  <ul>
+    <li>Arrecadação atual: \( R = \) <input onchange="check(this, '2100')"> reais</li>
+    <li>Nova quantidade de inteiras: <input onchange="check(this, '56')"></li>
+    <li>Nova quantidade de meias: <input onchange="check(this, '72')"></li>
+    <li>Preço com desconto (inteira): R$ <input onchange="check(this, '22')"></li>
+    <li>Preço com desconto (meia): R$ <input onchange="check(this, '11')"></li>
+    <li>Nova arrecadação: \( R' = \) <input onchange="check(this, '2024')"> reais</li>
+    <li>Variação: \( \Delta R = \) <input onchange="check(this, '-76')"> reais</li>
+  </ul>
+
+  <h4>Alternativas:</h4>
+  <div class="option" onclick="checkAnswer('A')"><div class="circle">A</div> fraco</div>
+  <div class="option" onclick="checkAnswer('B')"><div class="circle">B</div> regular</div>
+  <div class="option" onclick="checkAnswer('C')"><div class="circle">C</div> bom</div>
+  <div class="option" onclick="checkAnswer('D')"><div class="circle">D</div> muito bom</div>
+  <div class="option" onclick="checkAnswer('E')"><div class="circle">E</div> ótimo</div>
+
+  <div id="message" class="feedback"></div>
+
+  <script>
+    function check(input, correct) {
+      let value = input.value.trim().replace(',', '.');
+      input.nextElementSibling?.remove();
+      if (value === correct) {
+        input.style.backgroundColor = "#c6f6c6";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">✅</span>');
+      } else {
+        input.style.backgroundColor = "#fdd";
+        input.insertAdjacentHTML("afterend", '<span class="feedback">❌</span>');
+      }
+    }
+
+    function checkAnswer(letter) {
+      const correct = 'A';
+      const message = document.getElementById('message');
+      if (letter === correct) {
+        message.textContent = 'Correto! Mesmo com mais público, a arrecadação caiu. Classificação: fraco.';
+        message.style.color = 'green';
+      } else {
+        message.textContent = `Errado. A alternativa ${letter} não corresponde à classificação correta.`;
+        message.style.color = 'red';
+      }
+    }
+  </script>
+
+</body>
+</html>
